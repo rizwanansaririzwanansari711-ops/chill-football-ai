@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b120d">
+<title>CHILL Football AI</title>
+<style>
+:root{--bg:#080e0a;--panel:#111b14;--panel2:#17251a;--green:#b7ff42;--muted:#9bad9e;--line:#26372a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17291a 0,#080e0a 55%);color:#f4f8f2;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.logo{font-weight:900;letter-spacing:1.2px;font-size:20px}.logo span{color:var(--green)}.tag{border:1px solid #49613b;color:var(--green);border-radius:30px;padding:5px 11px;font-size:12px;font-weight:700}
+.hero{border:1px solid #334a35;border-radius:24px;padding:24px;background:linear-gradient(120deg,rgba(31,58,33,.96),rgba(11,19,13,.95)),radial-gradient(circle at 80% 30%,#466c25,transparent 40%);position:relative;overflow:hidden}
+.hero:after{content:"⚽";position:absolute;right:18px;top:20px;font-size:94px;opacity:.12;transform:rotate(-18deg)}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(27px,6vw,43px);line-height:1.1;margin:10px 0}.hero p{color:#c0d0c2;max-width:560px;margin:0 0 18px}
+.btn{border:0;background:var(--green);color:#10190d;padding:11px 16px;border-radius:12px;font-weight:850;cursor:pointer}.btn.secondary{background:#233427;color:#eaf4e8;border:1px solid #3b5540}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-title h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile,.panel,.match{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:16px}
+.tile{cursor:pointer;text-align:left;color:inherit;min-height:112px}.tile .ico{font-size:24px}.tile strong{display:block;margin-top:8px}.tile small{color:var(--muted)}
+.matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.teams{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px;font-weight:750}.score{font-size:21px;color:var(--green)}.demo{font-size:11px;color:#c4d5c5;border:1px solid #3b5140;border-radius:20px;padding:3px 8px}
+.panel{margin-top:12px}.panel h3{margin:0 0 8px}.panel p{color:#c3d0c5;margin:0}
+.chatlog{min-height:65px;max-height:220px;overflow:auto;color:#d8e5d9;font-size:14px}.chatrow{display:flex;gap:8px;margin-top:12px}.chatrow input{min-width:0;flex:1;background:#09110b;border:1px solid #354a38;border-radius:11px;color:white;padding:12px}
+footer{text-align:center;color:#829686;font-size:12px;margin-top:24px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="logo">CHILL <span>FOOTBALL</span></div><div class="tag">⚡ AI ZONE</div></header>
+  <section class="hero">
+    <div class="eyebrow">YOUR FOOTBALL UNIVERSE</div>
+    <h1>Feel the game.<br><span style="color:var(--green)">Know the game.</span></h1>
+    <p>Your football companion for match insights, team information and football questions — all in one place.</p>
+    <button class="btn" onclick="document.querySelector('#assistant').scrollIntoView({behavior:'smooth'})">Ask Football AI ↗</button>
+  </section>
+
+  <div class="section-title"><h2>Explore</h2><span class="muted">Choose a feature</span></div>
+  <div class="grid">
+    <button class="tile" onclick="focusChat('Tell me about the latest football tactics.')"><span class="ico">🤖</span><strong>AI Assistant</strong><small>Ask football questions</small></button>
+    <button class="tile" onclick="document.querySelector('#analysis').scrollIntoView({behavior:'smooth'})"><span class="ico">📊</span><strong>Match Analysis</strong><small>Understand the game</small></button>
+    <button class="tile" onclick="focusChat('Tell me about a famous football club.')"><span class="ico">🏆</span><strong>Teams & Clubs</strong><small>Club facts and history</small></button>
+    <button class="tile" onclick="focusChat('Explain how football fixtures work.')"><span class="ico">📅</span><strong>Fixtures</strong><small>Plan match days</small></button>
+  </div>
+
+  <div class="section-title"><h2>Match centre</h2><span class="demo">DEMO DATA</span></div>
+  <div class="matches">
+    <article class="match"><div class="match-top"><span>Friendly match</span><span>Sample</span></div><div class="teams"><span>North FC</span><span class="score">2 – 1</span><span>South United</span></div><div class="muted">Example score · Not live</div></article>
+    <article class="match"><div class="match-top"><span>League match</span><span>Sample</span></div><div class="teams"><span>City Stars</span><span class="score">0 – 0</span><span>River Town</span></div><div class="muted">Example score · Not live</div></article>
+  </div>
+
+  <section class="panel" id="analysis">
+    <h3>📊 Match analysis</h3>
+    <p>Want to understand a match? Ask about formations, pressing, possession, chances or player roles. This starter version gives general guidance; it is not connected to live match feeds yet.</p>
+  </section>
+
+  <section class="panel" id="assistant">
+    <h3>🤖 CHILL Football AI</h3>
+    <div class="chatlog" id="chatlog" aria-live="polite">Hi! I’m CHILL AI. Ask me about football rules, tactics, formations, clubs or players.</div>
+    <form class="chatrow" id="chatform"><input id="question" placeholder="Ask a football question..." autocomplete="off" maxlength="1000" required><button class="btn" id="sendBtn" type="submit">Send</button></form>
+    <p class="muted" id="aiStatus" role="status" style="margin-top:9px">Firebase setup needed: add your web app config in this file to activate AI.</p>
+  </section>
+  <footer>CHILL Football AI · Gemini powered with Firebase AI Logic · Live scores are not connected.</footer>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
+
+// Firebase Console > Project settings > Your apps > Web app > SDK setup
+// Replace every placeholder below with the config from your own Firebase web app.
+// Do not paste a Gemini API key here. Firebase AI Logic manages the model connection.
+const firebaseConfig = {
+  apiKey: "PASTE_FIREBASE_API_KEY",
+  authDomain: "PASTE_AUTH_DOMAIN",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_STORAGE_BUCKET",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_FIREBASE_APP_ID"
+};
+
+const log = document.getElementById('chatlog');
+const input = document.getElementById('question');
+const form = document.getElementById('chatform');
+const sendBtn = document.getElementById('sendBtn');
+const statusText = document.getElementById('aiStatus');
+let chat = null;
+let ready = false;
+
+function addLine(who, msg) {
+  const p = document.createElement('p');
+  p.style.margin = '8px 0';
+  const b = document.createElement('b');
+  b.textContent = who + ': ';
+  p.append(b, document.createTextNode(msg));
+  log.appendChild(p);
+  log.scrollTop = log.scrollHeight;
+}
+
+function configIsReady() {
+  return firebaseConfig.apiKey !== 'PASTE_FIREBASE_API_KEY' &&
+    firebaseConfig.messagingSenderId !== 'PASTE_MESSAGING_SENDER_ID' &&
+    firebaseConfig.appId !== 'PASTE_FIREBASE_APP_ID' &&
+    Boolean(firebaseConfig.projectId !== 'PASTE_PROJECT_ID');
+}
+
+try {
+  if (configIsReady()) {
+    const app = initializeApp(firebaseConfig);
+    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    const model = getGenerativeModel(ai, {
+      model: 'gemini-4-hydrogen',
+      generationConfig: { temperature: 0.65, maxOutputTokens: 700 }
+    });
+    chat = model.startChat();
+    ready = true;
+    statusText.textContent = '⚡ AI connected. Ask your football question!';
+  }
+} catch (error) {
+  console.error('Firebase AI setup error:', error);
+  statusText.textContent = 'Firebase setup error. Check your web app config and AI Logic settings.';
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = input.value.trim();
+  if (!q) return;
+  addLine('You', q);
+  input.value = '';
+
+  if (!ready || !chat) {
+    addLine('CHILL AI', 'Firebase connection is not active yet. Add your Firebase Web App config and enable Firebase AI Logic first.');
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Thinking…';
+  statusText.textContent = 'CHILL AI is thinking…';
+  try {
+    const prompt = 'You are CHILL Football AI, a friendly and accurate football assistant. Focus on football rules, tactics, formations, clubs, players and match analysis. Explain clearly for a general audience. If a question asks for current scores, fixtures, injuries or latest news, say you do not have live sports data unless it is provided in the chat. Do not invent facts. Keep the answer concise and useful. User question: ' + q;
+    const result = await chat.sendMessage(prompt);
+    const answer = result.response.text();
+    addLine('CHILL AI', answer || 'I could not create an answer. Please try again.');
+    statusText.textContent = '⚡ AI connected.';
+  } catch (error) {
+    console.error('AI request error:', error);
+    addLine('CHILL AI', 'I could not connect just now. Check your internet, Firebase AI Logic setup and project billing settings, then try again.');
+    statusText.textContent = 'Connection issue — please check Firebase settings.';
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Send';
+    input.focus();
+  }
+});
+
+window.focusChat = function(q) {
+  input.value = q;
+  document.querySelector('#assistant').scrollIntoView({behavior:'smooth'});
+  input.focus();
+};
+</script>
+</body>
+</html>
