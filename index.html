@@ -138,7 +138,7 @@ form.addEventListener('submit', async (e) => {
   sendBtn.textContent = 'Thinking…';
   statusText.textContent = 'CHILL AI is thinking…';
   try {
-    const prompt = 'You are CHILL Football AI, a friendly and accurate football assistant. Focus on football rules, tactics, formations, clubs, players and match analysis. Explain clearly for a general audience. If a question asks for current scores, fixtures, injuries or latest news, say you do not have live sports data unless it is provided in the chat. Do not invent facts. Keep the answer concise and useful. User question: ' + q;
+    const prompt = 'You are CHILL Football AI, a friendly and accurate football assistant. Focus on football rules, tactics, formations, clubs, players and match analysis. Explain clearly for a general audience. If a question asks for current scores, fixtures, injuries or latest news, say you do not have live sports data unless it is provided in the chat. Do not invent facts. Keep the answer concise and useful. User question:    Always..... reply in the same language as the user. Support Hindi, English, Hinglish and all other languages. ' + q;
     const result = await chat.sendMessage(prompt);
     const answer = result.response.text();
     addLine('CHILL AI', answer || 'I could not create an answer. Please try again.');
